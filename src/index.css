@@ -1,4 +1,3 @@
-@import url("https://fonts.googleapis.com/css2?family=Mona+Sans:ital,wght@0,200..900;1,200..900&display=swap");
 @import "tailwindcss";
 
 :root {
@@ -470,4 +469,457 @@ section {
 
 .card:hover::before {
   opacity: 1;
+}
+
+/* ============================================================
+   REBUILD — appended last so these rules win over the template
+   ============================================================ */
+
+:root {
+  /* Strong curves. The CSS built-ins are too weak to read as intentional. */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --accent: #c9e4ff;
+  --accent-ink: #0b0e13;
+}
+
+/* ---------- Browser surfaces: theme them, don't leave them default ---------- */
+
+::selection {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+html {
+  scroll-behavior: smooth;
+  color-scheme: dark;
+  accent-color: var(--accent);
+}
+
+body {
+  caret-color: var(--accent);
+  scrollbar-color: #2a2f3a #000;
+  scrollbar-width: thin;
+}
+
+body::-webkit-scrollbar {
+  width: 10px;
+}
+body::-webkit-scrollbar-track {
+  background: #000;
+}
+body::-webkit-scrollbar-thumb {
+  background: #2a2f3a;
+  border-radius: 99px;
+}
+body::-webkit-scrollbar-thumb:hover {
+  background: #3a414f;
+}
+
+/* A visible focus ring on every focusable thing — the template had none. */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+a {
+  text-underline-offset: 3px;
+}
+
+/* Figures line up when they're tabular. */
+.counter-number,
+.counter-number span,
+.result-card li,
+.hero-sub strong {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Keyboard users shouldn't have to tab through the whole nav. */
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 200;
+  padding: 0.75rem 1.25rem;
+  background: var(--accent);
+  color: var(--accent-ink);
+  border-radius: 0 0 8px 0;
+  font-weight: 600;
+}
+.skip-link:focus {
+  left: 0;
+}
+
+/* ---------- Hero headline rotator ----------
+   The template set .slide to position:absolute with a fixed 78px box and
+   30px of vertical padding while the text runs at 60px. The word was clipped
+   and the following line ran underneath it. Rewritten as an in-flow,
+   one-line-tall window so it can neither clip nor overlap. */
+
+#hero .hero-text .slide {
+  position: relative;
+  display: inline-flex;
+  vertical-align: bottom;
+  height: 1em;
+  padding: 0 0 0 0.3em;
+  margin: 0;
+  overflow: hidden;
+  transform: none;
+  transition: none;
+}
+
+#hero .hero-text .wrapper {
+  display: flex;
+  flex-direction: column;
+  animation: wordSlider 21s infinite var(--ease-in-out);
+}
+
+#hero .hero-text .slide-word {
+  display: flex;
+  align-items: center;
+  height: 1em;
+  line-height: 1em;
+  white-space: nowrap;
+  color: var(--accent);
+}
+
+.hero-sub {
+  max-width: 62ch;
+}
+.hero-sub strong {
+  color: #fff;
+  font-weight: 600;
+}
+
+/* ---------- Static stack card (shown wherever the 3D scene is skipped) ---------- */
+
+.stack-card {
+  width: 100%;
+  height: 100%;
+  min-height: 22rem;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid #1e2430;
+  border-radius: 16px;
+  background: linear-gradient(160deg, #0d1118 0%, #070a0f 100%);
+  box-shadow: 0 24px 60px -24px rgba(0, 0, 0, 0.9);
+  overflow: hidden;
+}
+
+.stack-card-bar {
+  display: flex;
+  gap: 7px;
+  padding: 14px 16px;
+  border-bottom: 1px solid #1a1f29;
+  background: #0a0d13;
+}
+.stack-card-bar span {
+  width: 11px;
+  height: 11px;
+  border-radius: 99px;
+  background: #222836;
+}
+
+.stack-card-body {
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+  padding: 1.6rem;
+  margin: 0;
+}
+.stack-card-body dt {
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #6b7688;
+  margin-bottom: 0.3rem;
+}
+.stack-card-body dd {
+  margin: 0;
+  color: #d6dbe4;
+  font-size: 0.98rem;
+  line-height: 1.5;
+}
+
+/* ---------- Project links ---------- */
+
+.project-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-top: 1.1rem;
+}
+
+.project-links a {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.5rem 1rem;
+  border: 1px solid #272e3b;
+  border-radius: 99px;
+  color: #d6dbe4;
+  font-size: 0.9rem;
+  text-decoration: none;
+  transition: border-color 180ms var(--ease-out),
+    color 180ms var(--ease-out), background-color 180ms var(--ease-out);
+}
+
+/* ---------- Results grid (replaces the fabricated testimonials) ---------- */
+
+.result-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.25rem;
+  margin-top: 3rem;
+}
+
+.result-card {
+  border-radius: 16px;
+  background: #080b11;
+}
+
+.result-card-content {
+  padding: 1.75rem;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.result-card h3 {
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: #fff;
+  margin-bottom: 1rem;
+}
+
+.result-card ul {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+  flex: 1;
+}
+
+.result-card li {
+  position: relative;
+  padding-left: 1.1rem;
+  color: #9aa3b2;
+  font-size: 0.92rem;
+  line-height: 1.5;
+}
+
+.result-card li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.55em;
+  width: 5px;
+  height: 5px;
+  border-radius: 99px;
+  background: var(--accent);
+}
+
+.result-link {
+  color: var(--accent);
+  font-size: 0.88rem;
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+  align-self: flex-start;
+  transition: border-color 180ms var(--ease-out);
+}
+
+.footer-mail {
+  color: #d6dbe4;
+  text-decoration: none;
+  border-bottom: 1px solid #272e3b;
+  transition: border-color 180ms var(--ease-out), color 180ms var(--ease-out);
+}
+
+/* ---------- Press feedback: every pressable thing answers the pointer ---------- */
+
+a,
+button,
+.project-links a,
+.result-link,
+.contact-btn,
+.cta-button {
+  transition-timing-function: var(--ease-out);
+}
+
+button:active,
+.project-links a:active,
+.contact-btn:active,
+.cta-button:active,
+.socials .icon:active {
+  transform: scale(0.97);
+}
+
+/* ---------- Hover: pointer devices only ----------
+   On touch, :hover sticks after a tap and leaves elements in a hovered state. */
+
+@media (hover: hover) and (pointer: fine) {
+  .project-links a:hover {
+    border-color: var(--accent);
+    color: #fff;
+    background-color: rgba(201, 228, 255, 0.07);
+  }
+  .result-link:hover {
+    border-bottom-color: var(--accent);
+  }
+  .footer-mail:hover {
+    color: #fff;
+    border-bottom-color: var(--accent);
+  }
+  .result-card:hover {
+    background: #0b0f16;
+  }
+}
+
+/* ---------- Reduced motion: fewer and gentler, not zero ----------
+   Opacity still carries meaning, so it stays. Movement goes. */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  #hero .hero-text .wrapper {
+    animation: none;
+  }
+  .marquee-box,
+  .marquee-item {
+    animation: none !important;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  button:active,
+  .project-links a:active,
+  .contact-btn:active,
+  .cta-button:active {
+    transform: none;
+  }
+}
+
+/* Images never collapse their box before they load. */
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Below xl the hero must stack. The template kept .hero-layout a row at every
+   width and only got away with it because the 3D holder was absolutely
+   positioned and took no space. The stack card is in flow, so the row has to
+   become a column or the copy gets squeezed off the left edge. */
+@media (max-width: 1279px) {
+  .hero-layout {
+    flex-direction: column;
+    align-items: stretch;
+    height: auto;
+    gap: 2.5rem;
+    margin-top: 7rem;
+  }
+  .hero-layout > header,
+  .hero-layout > figure {
+    width: 100%;
+    max-width: 100%;
+  }
+  .hero-3d-layout {
+    position: relative;
+    inset: auto;
+    width: 100%;
+    min-height: auto;
+    padding: 0 1.25rem 2rem;
+  }
+  #hero .stack-card {
+    min-height: auto;
+  }
+}
+
+.contact-3d-fallback {
+  width: 100%;
+  height: 100%;
+  min-height: 20rem;
+  border-radius: 24px;
+  background: linear-gradient(150deg, #cd7c2e 0%, #8a4f18 100%);
+}
+
+/* Skills: three 3D highlight cards sit centred, with the full stack below.
+   The template's five-column grid left two dead columns with three cards. */
+.tech-grid {
+  display: flex !important;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.stack-groups {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 1.5rem;
+  margin-top: 4rem;
+  padding-top: 3rem;
+  border-top: 1px solid #171c25;
+}
+
+.stack-group h3 {
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #6b7688;
+  margin-bottom: 0.9rem;
+}
+
+.stack-group ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.stack-group li {
+  padding: 0.3rem 0.7rem;
+  border: 1px solid #222936;
+  border-radius: 99px;
+  font-size: 0.82rem;
+  color: #c3cad6;
+  white-space: nowrap;
+}
+
+/* Rotating hero word sat low against its neighbours — align the box to the
+   text baseline rather than the bottom of the line box. */
+#hero .hero-text .slide {
+  align-items: center;
+  vertical-align: baseline;
+  transform: translateY(0.09em);
+}
+
+/* Rotator, measured rather than nudged: the h1 line box is 1.5em (90px at
+   60px type) while the glyphs are 1em. Matching the window and each word to
+   the full 1.5em line box makes the baseline line up with the static text by
+   construction, and leaves 0.25em clearance so neighbouring words can't bleed
+   into view. Eight words, -12.5% per step, still advances exactly one word. */
+#hero .hero-text .slide {
+  height: 1.5em;
+  line-height: 1.5em;
+  vertical-align: top;
+  align-items: stretch;
+  transform: none;
+}
+
+#hero .hero-text .slide-word {
+  height: 1.5em;
+  line-height: 1.5em;
+  align-items: center;
 }

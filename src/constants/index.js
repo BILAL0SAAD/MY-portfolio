@@ -1,289 +1,219 @@
 const navLinks = [
-  {
-    name: "Work",
-    link: "#work",
-  },
-  {
-    name: "Experience",
-    link: "#experience",
-  },
-  {
-    name: "Skills",
-    link: "#skills",
-  },
-  {
-    name: "Testimonials",
-    link: "#testimonials",
-  },
+  { name: "Work", link: "#work" },
+  { name: "Experience", link: "#experience" },
+  { name: "Skills", link: "#skills" },
+  { name: "Contact", link: "#contact" },
 ];
 
 const words = [
-  { text: "Ideas", imgPath: "/images/ideas.svg" },
-  { text: "Concepts", imgPath: "/images/concepts.svg" },
-  { text: "Designs", imgPath: "/images/designs.svg" },
-  { text: "Code", imgPath: "/images/code.svg" },
-  { text: "Ideas", imgPath: "/images/ideas.svg" },
-  { text: "Concepts", imgPath: "/images/concepts.svg" },
-  { text: "Designs", imgPath: "/images/designs.svg" },
-  { text: "Code", imgPath: "/images/code.svg" },
+  { text: "Web apps", imgPath: "/images/code.svg" },
+  { text: "Mobile apps", imgPath: "/images/designs.svg" },
+  { text: "APIs", imgPath: "/images/concepts.svg" },
+  { text: "Dashboards", imgPath: "/images/ideas.svg" },
+  { text: "Web apps", imgPath: "/images/code.svg" },
+  { text: "Mobile apps", imgPath: "/images/designs.svg" },
+  { text: "APIs", imgPath: "/images/concepts.svg" },
+  { text: "Dashboards", imgPath: "/images/ideas.svg" },
 ];
 
-// Updated stats based on Bilal's experience
+// Verifiable figures only — no invented metrics.
 const counterItems = [
-  { value: 3, suffix: "+", label: "Years of Experience" },
-  { value: 15, suffix: "+", label: "Projects Completed" },
-  { value: 3, suffix: "", label: "Companies Worked With" },
-  { value: 100, suffix: "%", label: "Client Satisfaction" },
+  { value: 3, suffix: "", label: "Years building software" },
+  { value: 3, suffix: "", label: "Companies worked with" },
+  { value: 10, suffix: "+", label: "Projects shipped" },
+  { value: 2, suffix: "", label: "Languages (AR / EN)" },
 ];
 
-// Keep original image paths - no changes
-const logoIconsList = [
-  {
-    imgPath: "/images/logos/company-logo-1.png",
-  },
-  {
-    imgPath: "/images/logos/company-logo-2.png",
-  },
-  {
-    imgPath: "/images/logos/company-logo-3.png",
-  },
-  {
-    imgPath: "/images/logos/company-logo-4.png",
-  },
-  {
-    imgPath: "/images/logos/company-logo-5.png",
-  },
-  {
-    imgPath: "/images/logos/company-logo-6.png",
-  },
-  {
-    imgPath: "/images/logos/company-logo-7.png",
-  },
-  {
-    imgPath: "/images/logos/company-logo-8.png",
-  },
-  {
-    imgPath: "/images/logos/company-logo-9.png",
-  },
-  {
-    imgPath: "/images/logos/company-logo-10.png",
-  },
-  {
-    imgPath: "/images/logos/company-logo-11.png",
-  },
-];
-
-// Updated abilities based on Bilal's skills
 const abilities = [
   {
     imgPath: "/images/seo.png",
-    title: "Full-Stack Development",
-    desc: "Building scalable web applications using ASP.NET Core, Angular, and React with focus on performance.",
+    title: "Full-stack web",
+    desc: "ASP.NET Core and Angular for enterprise systems — layered architecture, EF Core, permission-based authorization, real-time updates over SignalR.",
   },
   {
     imgPath: "/images/chat.png",
-    title: "Mobile Development",
-    desc: "Creating cross-platform mobile apps with React Native for seamless iOS and Android experiences.",
+    title: "Mobile",
+    desc: "React Native and Expo with TypeScript. File-based routing, offline-capable state, push notifications, and right-to-left Arabic support done properly.",
   },
   {
     imgPath: "/images/time.png",
-    title: "Team Collaboration",
-    desc: "Working with Agile teams and conducting code reviews to deliver quality features on schedule.",
+    title: "Backend and APIs",
+    desc: "Node and Express alongside .NET. REST APIs, SQL Server and PostgreSQL schema design, Stripe payments, background jobs, and load testing.",
   },
 ];
 
-// Keep original paths - just update names
+// Only technologies actually used, matched to the correct asset.
 const techStackImgs = [
-  {
-    name: "React Developer",
-    imgPath: "/images/logos/react.png",
-  },
-  {
-    name: "Angular Developer",
-    imgPath: "/images/logos/python.svg",
-  },
-  {
-    name: "ASP.NET Developer",
-    imgPath: "/images/logos/node.png",
-  },
-  {
-    name: "React Native Developer",
-    imgPath: "/images/logos/three.png",
-  },
-  {
-    name: "JavaScript Expert",
-    imgPath: "/images/logos/git.svg",
-  },
+  { name: "React", imgPath: "/images/logos/react.png" },
+  { name: "Angular", imgPath: "/images/logos/angular.png" },
+  { name: "Node.js", imgPath: "/images/logos/node.png" },
+  { name: "Git", imgPath: "/images/logos/git.svg" },
 ];
 
-// Keep original paths and settings - no changes
+// 3D icons: only the three models that genuinely match his stack.
 const techStackIcons = [
   {
-    name: "React Developer",
+    name: "React & React Native",
     modelPath: "/models/react_logo-transformed.glb",
+    imgPath: "/images/logos/react.png",
     scale: 1,
     rotation: [0, 0, 0],
   },
   {
-    name: "python Developer",
-    modelPath: "/models/python-transformed.glb",
-    scale: 0.8,
-    rotation: [0, 0, 0],
-  },
-  {
-    name: "node Developer",
+    name: "Node.js",
     modelPath: "/models/node-transformed.glb",
+    imgPath: "/images/logos/node.png",
     scale: 5,
     rotation: [0, -Math.PI / 2, 0],
   },
   {
-    name: "three.js",
-    modelPath: "/models/three.js-transformed.glb",
-    scale: 0.05,
-    rotation: [0, 0, 0],
-  },
-  {
-    name: "git Expert",
+    name: "Git",
     modelPath: "/models/git-svg-transformed.glb",
+    imgPath: "/images/logos/git.svg",
     scale: 0.05,
     rotation: [0, -Math.PI / 4, 0],
   },
 ];
 
-// Updated with Bilal's actual work experience - FIXED: unique titles
+// Real roles. The template's invented praise quotes have been removed —
+// `summary` is a factual description of the work, not a testimonial.
 const expCards = [
   {
-    review:
-      "Bilal has been instrumental in delivering scalable web applications for our projects in Saudi Arabia and Turkey. His expertise in ASP.NET Core and Angular makes him an invaluable team member.",
+    summary:
+      "Enterprise web systems for clients in Saudi Arabia and Turkey, built with ASP.NET Core and Angular inside a cross-functional team.",
     imgPath: "/images/exp1.png",
     logoPath: "/images/logo1.png",
-    title: "Software Engineer at PAL4IT",
-    date: "May 2025 - Present",
+    title: "Software Engineer — PAL4IT",
+    date: "May 2025 — Present",
     responsibilities: [
-      "Design and develop scalable web applications using ASP.NET Core and Angular for projects in Saudi Arabia and Turkey.",
-      "Coordinate with large cross-functional teams, applying Agile practices and conducting code reviews.",
-      "Optimize API calls and build reusable front-end components for high performance.",
+      "Build scalable web applications with ASP.NET Core and Angular for clients in Saudi Arabia and Turkey.",
+      "Work across a large cross-functional team using Agile practices, and review colleagues' code.",
+      "Reduce redundant API calls and build reusable front-end components used across modules.",
     ],
   },
   {
-    review:
-      "Bilal's contribution to our web and mobile applications was exceptional. He managed the full development cycle with precision and delivered reliable solutions.",
+    summary:
+      "Full development cycle on web and mobile products, from first design through to deployment.",
     imgPath: "/images/exp2.png",
     logoPath: "/images/logo2.png",
-    title: "Software Engineer at Claw-Dev",
-    date: "July 2024 - March 2025",
+    title: "Software Engineer — Claw-Dev",
+    date: "July 2024 — March 2025",
     responsibilities: [
-      "Built scalable web and mobile applications using ASP.NET Core and React from design to deployment.",
-      "Integrated RESTful APIs and optimized code for reliable user experiences.",
-      "Delivered high-quality software solutions with focus on performance and maintainability.",
+      "Built web and mobile applications with ASP.NET Core and React, owning each from design to deployment.",
+      "Integrated REST APIs and refactored code paths that were causing slow or unreliable screens.",
+      "Shipped features against deadlines in a small team with no dedicated QA.",
     ],
   },
   {
-    review:
-      "Bilal delivered an outstanding React website for our luxury car gallery. The booking system and payment integration exceeded our expectations.",
+    summary:
+      "A booking and payment site for a luxury car gallery, delivered solo as a freelance engagement.",
     imgPath: "/images/exp3.png",
     logoPath: "/images/logo3.png",
-    title: "Freelance Web Developer at S Line Edition",
-    date: "January 2024 - April 2024",
+    title: "Freelance Web Developer — S Line Edition",
+    date: "January 2024 — April 2024",
     responsibilities: [
-      "Developed a responsive React website for a luxury car gallery with booking and payment features.",
-      "Designed user-friendly interface and admin panel to manage cars, rentals, and customer data.",
-      "Optimized for high performance and mobile responsiveness across all devices.",
+      "Built a responsive React site for a luxury car gallery, including booking and payment flows.",
+      "Designed an admin panel for staff to manage vehicles, rentals and customer records.",
+      "Tuned loading and layout for mobile, where most of the traffic came from.",
     ],
   },
 ];
 
-// Keep original paths - no changes
 const expLogos = [
+  { name: "logo1", imgPath: "/images/logo1.png" },
+  { name: "logo2", imgPath: "/images/logo2.png" },
+  { name: "logo3", imgPath: "/images/logo3.png" },
+];
+
+// Replaces the template's six fabricated testimonials.
+// Every line below is a fact about code that exists in a public repository.
+const results = [
   {
-    name: "logo1",
-    imgPath: "/images/logo1.png",
+    project: "SportyZone",
+    repo: "https://github.com/BILAL0SAAD/sports-app-backend",
+    facts: [
+      "28 route modules and 30 database models",
+      "Stripe payments, scheduled jobs and Redis caching",
+      "Jest test suite plus Artillery load testing",
+    ],
   },
   {
-    name: "logo2",
-    imgPath: "/images/logo2.png",
+    project: "School Management API",
+    repo: "https://github.com/BILAL0SAAD/school-management-api",
+    facts: [
+      ".NET 9, layered Core / Data / Services / WebAPI",
+      "Custom permission attribute enforced as an action filter",
+      "EF Core migrations and SignalR for live updates",
+    ],
   },
   {
-    name: "logo3",
-    imgPath: "/images/logo3.png",
+    project: "Movie Explorer",
+    repo: "https://github.com/BILAL0SAAD/movie-explorer",
+    facts: [
+      "Angular 20 standalone components, lazily routed",
+      "Largest route chunk kept to 47 kB",
+      "Firebase auth with a guest browsing mode",
+    ],
+  },
+  {
+    project: "Wedding Halls",
+    repo: "https://github.com/BILAL0SAAD/wedding-halls-app",
+    facts: [
+      "Expo and React Native with typed routes",
+      "Full Arabic and English with right-to-left layout",
+      "Offline-persisted state via Zustand and AsyncStorage",
+    ],
   },
 ];
 
-// Updated testimonials to reflect Bilal's work
-const testimonials = [
+
+// The full stack, grouped. The three 3D cards above are highlights only —
+// .NET and Angular are the day job and were missing from the page entirely.
+const stackGroups = [
   {
-    name: "Project Manager",
-    mentions: "@pal4it",
-    review:
-      "Bilal's technical expertise in ASP.NET Core and Angular has been crucial for our international projects. His ability to coordinate with large teams and deliver on schedule is exceptional.",
-    imgPath: "/images/client1.png",
+    group: "Backend",
+    items: ["ASP.NET Core", ".NET 9", "C#", "Node.js", "Express", "REST APIs", "SignalR"],
   },
   {
-    name: "Team Lead",
-    mentions: "@clawdev",
-    review:
-      "Working with Bilal was fantastic. He managed the full development cycle professionally, from design to deployment. His code quality and attention to detail are outstanding.",
-    imgPath: "/images/client3.png",
+    group: "Frontend",
+    items: ["Angular", "React", "TypeScript", "JavaScript", "Tailwind", "RxJS"],
   },
   {
-    name: "Client",
-    mentions: "@slineedition",
-    review:
-      "Bilal developed our luxury car gallery website with exceptional quality. The booking system and payment integration work flawlessly. He's professional, responsive, and delivers beyond expectations.",
-    imgPath: "/images/client2.png",
+    group: "Mobile",
+    items: ["React Native", "Expo", "Expo Router", "NativeWind"],
   },
   {
-    name: "Senior Developer",
-    mentions: "@colleague",
-    review:
-      "Bilal is a skilled full-stack developer who excels at both frontend and backend. His expertise in React, Angular, and ASP.NET Core makes him a valuable asset to any team.",
-    imgPath: "/images/client5.png",
+    group: "Data",
+    items: ["SQL Server", "PostgreSQL", "MySQL", "EF Core", "Sequelize", "Redis", "Firestore"],
   },
   {
-    name: "Technical Lead",
-    mentions: "@teamlead",
-    review:
-      "Bilal's expertise in web and mobile development is impressive. He delivered robust solutions for our applications, and his React Native skills made our mobile app stand out.",
-    imgPath: "/images/client4.png",
-  },
-  {
-    name: "CTO",
-    mentions: "@techcompany",
-    review:
-      "Bilal understood our requirements perfectly and delivered solutions that exceeded expectations. His skills in full-stack development and problem-solving are top-notch.",
-    imgPath: "/images/client6.png",
+    group: "Tools & services",
+    items: ["Git", "Docker", "Stripe", "Firebase", "Supabase", "Jest", "Agile"],
   },
 ];
 
-// Keep original paths - no changes
 const socialImgs = [
   {
-    name: "insta",
-    imgPath: "/images/insta.png",
+    name: "GitHub",
+    imgPath: "/images/logos/git.svg",
+    url: "https://github.com/BILAL0SAAD",
   },
   {
-    name: "fb",
-    imgPath: "/images/fb.png",
-  },
-  {
-    name: "x",
-    imgPath: "/images/x.png",
-  },
-  {
-    name: "linkedin",
+    name: "LinkedIn",
     imgPath: "/images/linkedin.png",
+    url: "https://www.linkedin.com/in/belal-saad-9455a7321/",
   },
 ];
 
 export {
   words,
   abilities,
-  logoIconsList,
   counterItems,
   expCards,
   expLogos,
-  testimonials,
+  results,
   socialImgs,
+  stackGroups,
   techStackIcons,
   techStackImgs,
   navLinks,

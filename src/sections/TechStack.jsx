@@ -1,36 +1,87 @@
+import { Suspense, lazy, useEffect, useRef, useState } from "react";
 import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
 
 import TitleHeader from "../components/TitleHeader";
-import TechIconCardExperience from "../components/models/tech_logos/TechIconCardExperience";
-import { techStackIcons } from "../constants";
-// import { techStackImgs } from "../constants";
+import { techStackIcons, stackGroups } from "../constants";
+
+// Code-split: this import is what used to drag three.js into the entry chunk.
+const TechIconCardExperience = lazy(() =>
+  import("../components/models/tech_logos/TechIconCardExperience")
+);
+
+function heavy3dIsWorthIt() {
+  if (typeof window === "undefined") return false;
+  if (window.matchMedia("(max-width: 768px)").matches) return false;
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return false;
+  const conn =
+    navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+  if (conn && (conn.saveData || /(^|-)(slow-)?2g$/.test(conn.effectiveType || "")))
+    return false;
+  return true;
+}
+
+/**
+ * Renders the flat logo first, and only swaps in the spinning 3D model once
+ * the card is near the viewport on a device that can afford it. The logo is
+ * never a blank box, so nothing pops in from nothing.
+ */
+const TechIcon = ({ icon }) => {
+  const ref = useRef(null);
+  const [show, setShow] = useState(false);
+
+  useEffect(() => {
+    if (!heavy3dIsWorthIt()) return;
+    const el = ref.current;
+    if (!el) return;
+    if (typeof IntersectionObserver === "undefined") return;
+
+    const io = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((e) => e.isIntersecting)) {
+          setShow(true);
+          io.disconnect();
+        }
+      },
+      { rootMargin: "300px" }
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+
+  const flat = (
+    <img
+      src={icon.imgPath}
+      alt=""
+      width="96"
+      height="96"
+      loading="lazy"
+      decoding="async"
+      className="tech-flat-logo"
+    />
+  );
+
+  return (
+    <div ref={ref} className="tech-icon-wrapper">
+      {show ? <Suspense fallback={flat}>
+        <TechIconCardExperience model={icon} />
+      </Suspense> : flat}
+    </div>
+  );
+};
 
 const TechStack = () => {
-  // Animate the tech cards in the skills section
   useGSAP(() => {
-    // This animation is triggered when the user scrolls to the #skills wrapper
-    // The animation starts when the top of the wrapper is at the center of the screen
-    // The animation is staggered, meaning each card will animate in sequence
-    // The animation ease is set to "power2.inOut", which is a slow-in fast-out ease
     gsap.fromTo(
       ".tech-card",
+      { y: 40, opacity: 0 },
       {
-        // Initial values
-        y: 50, // Move the cards down by 50px
-        opacity: 0, // Set the opacity to 0
-      },
-      {
-        // Final values
-        y: 0, // Move the cards back to the top
-        opacity: 1, // Set the opacity to 1
-        duration: 1, // Duration of the animation
-        ease: "power2.inOut", // Ease of the animation
-        stagger: 0.2, // Stagger the animation by 0.2 seconds
-        scrollTrigger: {
-          trigger: "#skills", // Trigger the animation when the user scrolls to the #skills wrapper
-          start: "top center", // Start the animation when the top of the wrapper is at the center of the screen
-        },
+        y: 0,
+        opacity: 1,
+        duration: 0.6,
+        ease: "power3.out",
+        stagger: 0.08,
+        scrollTrigger: { trigger: "#skills", start: "top center" },
       }
     );
   });
@@ -39,55 +90,37 @@ const TechStack = () => {
     <div id="skills" className="flex-center section-padding">
       <div className="w-full h-full md:px-10 px-5">
         <TitleHeader
-          title="How I Can Contribute & My Key Skills"
-          sub="🤝 What I Bring to the Table"
+          title="The stack I build with"
+          sub="Day to day, these are the tools"
         />
         <div className="tech-grid">
-          {/* Loop through the techStackIcons array and create a component for each item. 
-              The key is set to the name of the tech stack icon, and the classnames are set to 
-              card-border, tech-card, overflow-hidden, and group. The xl:rounded-full and rounded-lg 
-              classes are only applied on larger screens. */}
-          {techStackIcons.map((techStackIcon) => (
+          {techStackIcons.map((icon) => (
             <div
-              key={techStackIcon.name}
+              key={icon.name}
               className="card-border tech-card overflow-hidden group xl:rounded-full rounded-lg"
             >
-              {/* The tech-card-animated-bg div is used to create a background animation when the 
-                  component is hovered. */}
               <div className="tech-card-animated-bg" />
               <div className="tech-card-content">
-                {/* The tech-icon-wrapper div contains the TechIconCardExperience component, 
-                    which renders the 3D model of the tech stack icon. */}
-                <div className="tech-icon-wrapper">
-                  <TechIconCardExperience model={techStackIcon} />
-                </div>
-                {/* The padding-x and w-full classes are used to add horizontal padding to the 
-                    text and make it take up the full width of the component. */}
+                <TechIcon icon={icon} />
                 <div className="padding-x w-full">
-                  {/* The p tag contains the name of the tech stack icon. */}
-                  <p>{techStackIcon.name}</p>
+                  <p>{icon.name}</p>
                 </div>
               </div>
             </div>
           ))}
+        </div>
 
-          {/* This is for the img part */}
-          {/* {techStackImgs.map((techStackIcon, index) => (
-            <div
-              key={index}
-              className="card-border tech-card overflow-hidden group xl:rounded-full rounded-lg"
-            >
-              <div className="tech-card-animated-bg" />
-              <div className="tech-card-content">
-                <div className="tech-icon-wrapper">
-                  <img src={techStackIcon.imgPath} alt="" />
-                </div>
-                <div className="padding-x w-full">
-                  <p>{techStackIcon.name}</p>
-                </div>
-              </div>
+        <div className="stack-groups">
+          {stackGroups.map(({ group, items }) => (
+            <div key={group} className="stack-group">
+              <h3>{group}</h3>
+              <ul>
+                {items.map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
             </div>
-          ))} */}
+          ))}
         </div>
       </div>
     </div>

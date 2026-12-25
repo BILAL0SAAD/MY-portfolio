@@ -1,4 +1,4 @@
-import { Environment, Float, OrbitControls, useGLTF } from "@react-three/drei";
+import { Float, OrbitControls, useGLTF } from "@react-three/drei";
 import { Canvas } from "@react-three/fiber";
 import { useEffect } from "react";
 import * as THREE from "three";
@@ -28,7 +28,8 @@ const TechIconCardExperience = ({ model }) => {
         penumbra={1}
         intensity={2}
       />
-      <Environment preset="city" />
+      <hemisphereLight args={["#dfe8f5", "#0b0e13", 1.1]} />
+      <directionalLight position={[-6, 4, -4]} intensity={0.7} color="#9fc4ff" />
 
       {/* 
         The Float component from @react-three/drei is used to 

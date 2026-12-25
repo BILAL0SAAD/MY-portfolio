@@ -7,78 +7,137 @@ gsap.registerPlugin(ScrollTrigger);
 
 const AppShowcase = () => {
   const sectionRef = useRef(null);
-  const rydeRef = useRef(null);
-  const libraryRef = useRef(null);
-  const ycDirectoryRef = useRef(null);
+  const leadRef = useRef(null);
+  const secondRef = useRef(null);
+  const thirdRef = useRef(null);
 
   useGSAP(() => {
-    // Animation for the main section
     gsap.fromTo(
       sectionRef.current,
       { opacity: 0 },
-      { opacity: 1, duration: 1.5 }
+      { opacity: 1, duration: 0.8, ease: "power2.out" }
     );
 
-    // Animations for each app showcase
-    const cards = [rydeRef.current, libraryRef.current, ycDirectoryRef.current];
-
-    cards.forEach((card, index) => {
-      gsap.fromTo(
-        card,
-        {
-          y: 50,
-          opacity: 0,
-        },
-        {
-          y: 0,
-          opacity: 1,
-          duration: 1,
-          delay: 0.3 * (index + 1),
-          scrollTrigger: {
-            trigger: card,
-            start: "top bottom-=100",
-          },
-        }
-      );
-    });
+    [leadRef.current, secondRef.current, thirdRef.current].forEach(
+      (card, index) => {
+        if (!card) return;
+        gsap.fromTo(
+          card,
+          { y: 40, opacity: 0 },
+          {
+            y: 0,
+            opacity: 1,
+            duration: 0.7,
+            ease: "power3.out",
+            delay: 0.12 * index,
+            scrollTrigger: { trigger: card, start: "top bottom-=100" },
+          }
+        );
+      }
+    );
   }, []);
 
   return (
     <div id="work" ref={sectionRef} className="app-showcase">
       <div className="w-full">
         <div className="showcaselayout">
-          <div ref={rydeRef} className="first-project-wrapper">
+          {/* Lead project */}
+          <div ref={leadRef} className="first-project-wrapper">
             <div className="image-wrapper">
-              <img src="/images/project1.png" alt="Ryde App Interface" />
+              <img
+                src="/images/work-sportyzone.webp"
+                alt="SportyZone mobile app — home feed, stadium detail and team lineup editor"
+                width="1600"
+                height="1000"
+                loading="eager"
+                decoding="async"
+              />
             </div>
             <div className="text-content">
               <h2>
-                On-Demand Rides Made Simple with a Powerful, User-Friendly App
-                called Ryde
+                SportyZone — book a pitch, build a team, run a tournament
               </h2>
               <p className="text-white-50 md:text-xl">
-                An app built with React Native, Expo, & TailwindCSS for a fast,
-                user-friendly experience.
+                A sports facility booking platform with a social layer: live
+                availability and weather, Stripe payments, a drag-and-drop team
+                lineup editor, and a Node API behind it with 28 route modules
+                and 30 models. Built as my graduation project, since rewritten
+                on Expo Router and TypeScript.
               </p>
+              <div className="project-links">
+                <a
+                  href="https://github.com/BILAL0SAAD/sportyzone-mobile-app"
+                  target="_blank"
+                  rel="noreferrer noopener"
+                >
+                  Mobile app
+                </a>
+                <a
+                  href="https://github.com/BILAL0SAAD/sports-app-backend"
+                  target="_blank"
+                  rel="noreferrer noopener"
+                >
+                  Backend API
+                </a>
+              </div>
             </div>
           </div>
 
           <div className="project-list-wrapper overflow-hidden">
-            <div className="project" ref={libraryRef}>
-              <div className="image-wrapper bg-[#FFEFDB]">
+            <div className="project" ref={secondRef}>
+              <div className="image-wrapper bg-[#0b0e13]">
                 <img
-                  src="/images/project2.png"
-                  alt="Library Management Platform"
+                  src="/images/work-movieexplorer.webp"
+                  alt="Movie Explorer — search results view"
+                  width="1600"
+                  height="1000"
+                  loading="lazy"
+                  decoding="async"
                 />
               </div>
-              <h2>The Library Management Platform</h2>
+              <h2>Movie Explorer</h2>
+              <p className="text-white-50">
+                Angular 20 with standalone components and lazy routes — the
+                largest chunk stays at 47&nbsp;kB. Firebase auth with a guest
+                mode, favourites, and a dark theme built on design tokens.
+              </p>
+              <div className="project-links">
+                <a
+                  href="https://github.com/BILAL0SAAD/movie-explorer"
+                  target="_blank"
+                  rel="noreferrer noopener"
+                >
+                  Source
+                </a>
+              </div>
             </div>
 
-            <div className="project" ref={ycDirectoryRef}>
-              <div className="image-wrapper bg-[#FFE7EB]">
-                <img src="/images/project3.png" alt="YC Directory App" />
+            <div className="project" ref={thirdRef}>
+              <div className="image-wrapper bg-[#120e0c]">
+                <img
+                  src="/images/work-weddinghalls.webp"
+                  alt="Wedding Halls app — venue list, venue detail and booking screens"
+                  width="1600"
+                  height="1000"
+                  loading="lazy"
+                  decoding="async"
+                />
               </div>
-              <h2>YC Directory - A Startup Showcase App</h2>
+              <h2>Wedding Halls</h2>
+              <p className="text-white-50">
+                React Native and Expo with typed routes. Full Arabic and English
+                with proper right-to-left layout, tiered packages, and state
+                that survives a restart.
+              </p>
+              <div className="project-links">
+                <a
+                  href="https://github.com/BILAL0SAAD/wedding-halls-app"
+                  target="_blank"
+                  rel="noreferrer noopener"
+                >
+                  Source
+                </a>
+              </div>
             </div>
           </div>
         </div>
